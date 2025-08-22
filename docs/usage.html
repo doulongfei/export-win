@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Export PowerShell模块使用方法 - 详细了解如何使用Export模块管理Windows环境变量">
+  <meta name="keywords" content="PowerShell, 环境变量, Windows, Export, 使用方法, 命令行工具">
+  <meta name="author" content="doulongfei">
   <title>使用方法 - Export PowerShell模块</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   <header>
@@ -13,12 +18,15 @@
       <div class="logo">Export</div>
       <nav>
         <ul>
-          <li><a href="index.html">首页</a></li>
-          <li><a href="installation.html">安装</a></li>
-          <li><a href="usage.html">使用方法</a></li>
-          <li><a href="https://github.com/doulongfei/export-win" target="_blank">GitHub</a></li>
+          <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+          <li><a href="installation.html"><i class="fas fa-download"></i> 安装</a></li>
+          <li><a href="usage.html"><i class="fas fa-book"></i> 使用方法</a></li>
+          <li><a href="https://github.com/doulongfei/export-win" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
         </ul>
       </nav>
+      <button class="mobile-nav-toggle" aria-label="切换导航菜单">
+        <i class="fas fa-bars"></i>
+      </button>
     </div>
   </header>
 
@@ -30,85 +38,182 @@
   </section>
 
   <main class="container">
-    <section>
-      <h2>基本用法</h2>
-      <p>Export模块提供了简单直观的命令语法，让您能够轻松管理Windows环境变量。以下是基本用法示例：</p>
+    <section class="usage-overview">
+      <h2 class="text-center">基本用法</h2>
+      <p class="text-center mb-8">Export模块提供了简单直观的命令语法，让您能够轻松管理Windows环境变量。</p>
       
-      <h3>显示所有环境变量</h3>
-      <p>不带任何参数运行export命令将显示所有当前环境变量：</p>
-      <pre><code>export</code></pre>
+      <div class="command-showcase">
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <span class="terminal-button"></span>
+            <span class="terminal-button"></span>
+            <span class="terminal-button"></span>
+            <span class="terminal-title">PowerShell</span>
+          </div>
+          <div class="terminal-content">
+            <div class="command"><span class="prompt">PS&gt;</span> export</div>
+            <div class="output">
+              <span class="env-var">ALLUSERSPROFILE</span> = <span class="env-value">C:\ProgramData</span>
+              <span class="env-var">APPDATA</span> = <span class="env-value">C:\Users\user\AppData\Roaming</span>
+              <span class="env-var">CommonProgramFiles</span> = <span class="env-value">C:\Program Files\Common Files</span>
+              <span class="env-var">COMPUTERNAME</span> = <span class="env-value">DESKTOP-ABC123</span>
+              <span class="env-var">ComSpec</span> = <span class="env-value">C:\Windows\system32\cmd.exe</span>
+              <span class="env-var">HOMEDRIVE</span> = <span class="env-value">C:</span>
+              <span class="env-var">HOMEPATH</span> = <span class="env-value">\Users\user</span>
+              <span class="env-var">LOCALAPPDATA</span> = <span class="env-value">C:\Users\user\AppData\Local</span>
+              <span class="env-var">PATH</span> = <span class="env-value">C:\Windows\system32;C:\Windows;C:\Program Files\PowerShell\7;...</span>
+              <span class="env-var">TEMP</span> = <span class="env-value">C:\Users\user\AppData\Local\Temp</span>
+              <span class="env-var">TMP</span> = <span class="env-value">C:\Users\user\AppData\Local\Temp</span>
+              <span class="env-var">USERPROFILE</span> = <span class="env-value">C:\Users\user</span>
+              <span class="env-var">windir</span> = <span class="env-value">C:\Windows</span>
+              <span class="comment"># ... 更多环境变量 ...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="command-reference">
+      <h2>命令参考</h2>
+      <p>Export模块支持多种命令格式和参数，以下是详细的命令参考：</p>
       
-      <h3>显示特定变量的值</h3>
-      <p>指定变量名称可以查看特定环境变量的值：</p>
-      <pre><code>export PATH</code></pre>
-      
-      <h3>设置临时环境变量</h3>
-      <p>默认情况下，export命令设置的变量仅在当前PowerShell会话中有效：</p>
-      <pre><code># 使用等号语法
+      <div class="command-cards">
+        <div class="command-card">
+          <div class="command-header">
+            <i class="fas fa-list"></i>
+            <h3>显示环境变量</h3>
+          </div>
+          <div class="command-content">
+            <div class="command-example">
+              <h4>显示所有环境变量</h4>
+              <pre><code>export</code></pre>
+              <p>不带任何参数运行export命令将显示所有当前环境变量。</p>
+            </div>
+            <div class="command-example">
+              <h4>显示特定变量的值</h4>
+              <pre><code>export PATH</code></pre>
+              <p>指定变量名称可以查看特定环境变量的值。</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="command-card">
+          <div class="command-header">
+            <i class="fas fa-plus-circle"></i>
+            <h3>设置环境变量</h3>
+          </div>
+          <div class="command-content">
+            <div class="command-example">
+              <h4>设置临时环境变量</h4>
+              <pre><code># 使用等号语法
 export MY_VAR=hello
 
 # 或使用空格分隔语法
 export MY_VAR hello</code></pre>
-      
-      <h3>永久设置环境变量（用户级别）</h3>
-      <p>使用<code>-Permanent</code>和<code>-User</code>参数可以永久设置用户级环境变量：</p>
-      <pre><code>export MY_VAR=hello -Permanent -User</code></pre>
-      
-      <h3>永久设置环境变量（系统级别）</h3>
-      <p>使用<code>-Permanent</code>和<code>-Machine</code>参数可以永久设置系统级环境变量（需要管理员权限）：</p>
-      <pre><code>export MY_VAR=hello -Permanent -Machine</code></pre>
-      
-      <h3>追加值到现有变量</h3>
-      <p>使用<code>-Append</code>参数可以将新值追加到现有环境变量（特别适用于PATH变量）：</p>
-      <pre><code>export PATH="C:\MyTools" -Append -Permanent -User</code></pre>
-      
-      <h3>显示帮助信息</h3>
-      <p>使用<code>-Help</code>或<code>-h</code>参数可以显示帮助信息：</p>
-      <pre><code>export -h</code></pre>
+              <p>默认情况下，export命令设置的变量仅在当前PowerShell会话中有效。</p>
+            </div>
+            <div class="command-example">
+              <h4>永久设置环境变量（用户级别）</h4>
+              <pre><code>export MY_VAR=hello -Permanent -User</code></pre>
+              <p>使用<code>-Permanent</code>和<code>-User</code>参数可以永久设置用户级环境变量。</p>
+            </div>
+            <div class="command-example">
+              <h4>永久设置环境变量（系统级别）</h4>
+              <pre><code>export MY_VAR=hello -Permanent -Machine</code></pre>
+              <p>使用<code>-Permanent</code>和<code>-Machine</code>参数可以永久设置系统级环境变量（需要管理员权限）。</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="command-card">
+          <div class="command-header">
+            <i class="fas fa-link"></i>
+            <h3>追加变量值</h3>
+          </div>
+          <div class="command-content">
+            <div class="command-example">
+              <h4>追加值到现有变量</h4>
+              <pre><code>export PATH="C:\MyTools" -Append -Permanent -User</code></pre>
+              <p>使用<code>-Append</code>参数可以将新值追加到现有环境变量（特别适用于PATH变量）。</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="command-card">
+          <div class="command-header">
+            <i class="fas fa-question-circle"></i>
+            <h3>帮助信息</h3>
+          </div>
+          <div class="command-content">
+            <div class="command-example">
+              <h4>显示帮助信息</h4>
+              <pre><code>export -h</code></pre>
+              <p>或</p>
+              <pre><code>export -Help</code></pre>
+              <p>使用<code>-Help</code>或<code>-h</code>参数可以显示帮助信息。</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section>
+    <section class="parameters">
       <h2>参数详解</h2>
-      <p>Export模块支持以下参数：</p>
+      <p>Export模块支持以下参数，可以根据需要组合使用：</p>
       
-      <table>
-        <thead>
-          <tr>
-            <th>参数</th>
-            <th>描述</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>-Permanent</code></td>
-            <td>永久保存环境变量（默认只在当前会话有效）</td>
-          </tr>
-          <tr>
-            <td><code>-User</code></td>
-            <td>永久保存到用户级别（配合 <code>-Permanent</code> 使用）</td>
-          </tr>
-          <tr>
-            <td><code>-Machine</code></td>
-            <td>永久保存到系统级别（需要管理员权限，配合 <code>-Permanent</code> 使用）</td>
-          </tr>
-          <tr>
-            <td><code>-Append</code></td>
-            <td>追加值到现有变量（主要用于 PATH）</td>
-          </tr>
-          <tr>
-            <td><code>-Help</code>, <code>-h</code></td>
-            <td>显示帮助信息</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="parameter-table-container">
+        <table class="parameter-table">
+          <thead>
+            <tr>
+              <th>参数</th>
+              <th>描述</th>
+              <th>示例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>-Permanent</code></td>
+              <td>永久保存环境变量（默认只在当前会话有效）</td>
+              <td><code>export DEBUG=true -Permanent</code></td>
+            </tr>
+            <tr>
+              <td><code>-User</code></td>
+              <td>永久保存到用户级别（配合 <code>-Permanent</code> 使用）</td>
+              <td><code>export DEBUG=true -Permanent -User</code></td>
+            </tr>
+            <tr>
+              <td><code>-Machine</code></td>
+              <td>永久保存到系统级别（需要管理员权限，配合 <code>-Permanent</code> 使用）</td>
+              <td><code>export DEBUG=true -Permanent -Machine</code></td>
+            </tr>
+            <tr>
+              <td><code>-Append</code></td>
+              <td>追加值到现有变量（主要用于 PATH）</td>
+              <td><code>export PATH="C:\MyTools" -Append</code></td>
+            </tr>
+            <tr>
+              <td><code>-Help</code>, <code>-h</code></td>
+              <td>显示帮助信息</td>
+              <td><code>export -h</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <section>
+    <section class="usage-examples">
       <h2>使用示例</h2>
+      <p>以下是一些常见场景的使用示例，帮助您更好地理解Export模块的功能：</p>
       
-      <h3>示例1：设置开发环境变量</h3>
-      <p>为开发项目设置临时环境变量：</p>
-      <pre><code># 设置项目相关环境变量
+      <div class="example-cards">
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-number">01</span>
+            <h3>设置开发环境变量</h3>
+          </div>
+          <p>为开发项目设置临时环境变量：</p>
+          <div class="terminal-mini">
+            <pre><code># 设置项目相关环境变量
 export PROJECT_ROOT="C:\Projects\MyApp"
 export DEBUG_MODE=true
 export LOG_LEVEL=verbose
@@ -117,18 +222,40 @@ export LOG_LEVEL=verbose
 export PROJECT_ROOT
 export DEBUG_MODE
 export LOG_LEVEL</code></pre>
-      
-      <h3>示例2：永久添加应用程序到PATH</h3>
-      <p>将应用程序目录永久添加到用户PATH变量：</p>
-      <pre><code># 添加应用程序目录到PATH
+          </div>
+          <div class="example-note">
+            <i class="fas fa-lightbulb"></i>
+            <p>临时环境变量仅在当前PowerShell会话中有效，关闭窗口后将失效。</p>
+          </div>
+        </div>
+        
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-number">02</span>
+            <h3>永久添加应用程序到PATH</h3>
+          </div>
+          <p>将应用程序目录永久添加到用户PATH变量：</p>
+          <div class="terminal-mini">
+            <pre><code># 添加应用程序目录到PATH
 export PATH="C:\Program Files\MyApp\bin" -Append -Permanent -User
 
 # 验证PATH更新
 export PATH</code></pre>
-      
-      <h3>示例3：设置系统级Java环境变量</h3>
-      <p>设置系统级Java环境变量（需要管理员权限）：</p>
-      <pre><code># 设置JAVA_HOME
+          </div>
+          <div class="example-note">
+            <i class="fas fa-lightbulb"></i>
+            <p>使用<code>-Append</code>参数可以保留PATH中的现有值，并添加新路径。</p>
+          </div>
+        </div>
+        
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-number">03</span>
+            <h3>设置系统级Java环境变量</h3>
+          </div>
+          <p>设置系统级Java环境变量（需要管理员权限）：</p>
+          <div class="terminal-mini">
+            <pre><code># 设置JAVA_HOME
 export JAVA_HOME="C:\Program Files\Java\jdk-17" -Permanent -Machine
 
 # 添加Java bin目录到PATH
@@ -136,73 +263,689 @@ export PATH="%JAVA_HOME%\bin" -Append -Permanent -Machine
 
 # 验证设置
 export JAVA_HOME</code></pre>
+          </div>
+          <div class="example-note">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>使用<code>-Machine</code>参数需要以管理员权限运行PowerShell。</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section>
+    <section class="command-aliases">
       <h2>命令别名</h2>
-      <p>Export模块提供了两个命令别名，方便您根据习惯选择：</p>
-      <ul>
-        <li><code>export</code> - 主命令</li>
-        <li><code>exp</code> - 简写别名</li>
-      </ul>
-      <p>两个别名功能完全相同，您可以根据个人偏好选择使用：</p>
-      <pre><code># 使用主命令
-export PATH
-
-# 使用简写别名
-exp PATH</code></pre>
+      <div class="aliases-container">
+        <div class="alias-card">
+          <div class="alias-icon">
+            <i class="fas fa-terminal"></i>
+          </div>
+          <div class="alias-content">
+            <h3>export</h3>
+            <p>主命令</p>
+            <pre><code>export PATH</code></pre>
+          </div>
+        </div>
+        
+        <div class="alias-card">
+          <div class="alias-icon">
+            <i class="fas fa-keyboard"></i>
+          </div>
+          <div class="alias-content">
+            <h3>exp</h3>
+            <p>简写别名</p>
+            <pre><code>exp PATH</code></pre>
+          </div>
+        </div>
+      </div>
+      <p class="text-center">两个别名功能完全相同，您可以根据个人偏好选择使用。</p>
     </section>
 
-    <section>
-      <h2>注意事项</h2>
-      <ul>
-        <li>不带 <code>-Permanent</code> 参数时，变量只在当前 PowerShell 会话中有效，关闭窗口后将失效</li>
-        <li>使用 <code>-Machine</code> 参数设置系统级环境变量需要管理员权限</li>
-        <li>使用 <code>-Append</code> 时建议同时使用 <code>-Permanent</code> 以永久保存变更</li>
-        <li>某些环境变量（如PATH）更改后，可能需要重启应用程序才能生效</li>
-        <li>系统级环境变量更改可能需要重启计算机才能在所有应用程序中生效</li>
-      </ul>
-    </section>
-
-    <section>
+    <section class="best-practices">
       <h2>最佳实践</h2>
-      <ul>
-        <li>对于个人开发环境配置，优先使用用户级环境变量（<code>-User</code>）而非系统级</li>
-        <li>对于临时测试或调试，使用会话级（不带<code>-Permanent</code>）环境变量</li>
-        <li>添加目录到PATH时，确保路径正确且目录存在</li>
-        <li>使用有意义的变量名，遵循常见命名约定（如全大写，下划线分隔）</li>
-        <li>定期检查和清理不再需要的环境变量，避免环境变量膨胀</li>
-      </ul>
+      <div class="practices-grid">
+        <div class="practice-card">
+          <div class="practice-icon">
+            <i class="fas fa-user"></i>
+          </div>
+          <h3>优先使用用户级变量</h3>
+          <p>对于个人开发环境配置，优先使用用户级环境变量（<code>-User</code>）而非系统级，避免影响其他用户。</p>
+        </div>
+        
+        <div class="practice-card">
+          <div class="practice-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h3>临时变量用于测试</h3>
+          <p>对于临时测试或调试，使用会话级（不带<code>-Permanent</code>）环境变量，避免污染永久环境。</p>
+        </div>
+        
+        <div class="practice-card">
+          <div class="practice-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3>验证路径存在</h3>
+          <p>添加目录到PATH时，确保路径正确且目录存在，避免添加无效路径。</p>
+        </div>
+        
+        <div class="practice-card">
+          <div class="practice-icon">
+            <i class="fas fa-font"></i>
+          </div>
+          <h3>使用有意义的变量名</h3>
+          <p>遵循常见命名约定（如全大写，下划线分隔），使变量名清晰易懂。</p>
+        </div>
+        
+        <div class="practice-card">
+          <div class="practice-icon">
+            <i class="fas fa-broom"></i>
+          </div>
+          <h3>定期清理环境变量</h3>
+          <p>定期检查和清理不再需要的环境变量，避免环境变量膨胀。</p>
+        </div>
+        
+        <div class="practice-card">
+          <div class="practice-icon">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <h3>重启应用程序</h3>
+          <p>修改环境变量后，可能需要重启应用程序或终端才能使变更生效。</p>
+        </div>
+      </div>
     </section>
 
-    <section>
+    <section class="troubleshooting">
       <h2>故障排除</h2>
-      
-      <h3>问题：设置的环境变量不生效</h3>
-      <p>可能的解决方案：</p>
-      <ul>
-        <li>确认是否使用了<code>-Permanent</code>参数（不使用则仅在当前会话有效）</li>
-        <li>检查是否有足够权限（系统级变量需要管理员权限）</li>
-        <li>尝试重启PowerShell会话或应用程序</li>
-        <li>对于系统级变量，可能需要重启计算机</li>
-      </ul>
-      
-      <h3>问题：PATH变量追加不正确</h3>
-      <p>可能的解决方案：</p>
-      <ul>
-        <li>确保使用了<code>-Append</code>参数</li>
-        <li>检查路径格式是否正确（避免尾随反斜杠等问题）</li>
-        <li>验证PATH变量当前值，确认是否已包含要添加的路径</li>
-      </ul>
+      <div class="troubleshooting-accordion">
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <i class="fas fa-exclamation-circle"></i>
+            <h3>设置的环境变量不生效</h3>
+            <i class="fas fa-chevron-down accordion-icon"></i>
+          </div>
+          <div class="accordion-content">
+            <p>可能的解决方案：</p>
+            <ul>
+              <li>确认是否使用了<code>-Permanent</code>参数（不使用则仅在当前会话有效）</li>
+              <li>检查是否有足够权限（系统级变量需要管理员权限）</li>
+              <li>尝试重启PowerShell会话或应用程序</li>
+              <li>对于系统级变量，可能需要重启计算机</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <i class="fas fa-exclamation-circle"></i>
+            <h3>PATH变量追加不正确</h3>
+            <i class="fas fa-chevron-down accordion-icon"></i>
+          </div>
+          <div class="accordion-content">
+            <p>可能的解决方案：</p>
+            <ul>
+              <li>确保使用了<code>-Append</code>参数</li>
+              <li>检查路径格式是否正确（避免尾随反斜杠等问题）</li>
+              <li>验证PATH变量当前值，确认是否已包含要添加的路径</li>
+              <li>检查路径中是否包含特殊字符，如果有，请使用引号包围路径</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <i class="fas fa-exclamation-circle"></i>
+            <h3>权限错误</h3>
+            <i class="fas fa-chevron-down accordion-icon"></i>
+          </div>
+          <div class="accordion-content">
+            <p>可能的解决方案：</p>
+            <ul>
+              <li>使用<code>-Machine</code>参数时，确保以管理员身份运行PowerShell</li>
+              <li>检查PowerShell执行策略是否允许运行脚本</li>
+              <li>尝试使用<code>-User</code>参数代替<code>-Machine</code>参数（如果适用）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2>准备好开始使用了吗？</h2>
+        <p>现在您已经了解了Export模块的使用方法，可以开始使用它来管理您的Windows环境变量。</p>
+        <div class="cta-buttons">
+          <a href="installation.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-download"></i> 安装指南
+          </a>
+          <a href="https://github.com/doulongfei/export-win/issues" class="btn btn-outline btn-lg" target="_blank">
+            <i class="fas fa-question-circle"></i> 获取帮助
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <p>Export PowerShell Module &copy; 2022-2025</p>
-      <p>在<a href="https://github.com/doulongfei/export-win" class="github-link" target="_blank">GitHub</a>上查看源码</p>
-      <p>基于<a href="https://opensource.org/licenses/MIT" target="_blank">MIT许可证</a>开源</p>
+      <div class="footer-section">
+        <h3>Export</h3>
+        <p>一个简单易用的PowerShell环境变量管理工具，让您像在Linux/Unix中一样使用export命令来管理Windows环境变量。</p>
+        <div class="social-links">
+          <a href="https://github.com/doulongfei/export-win" class="social-link" target="_blank" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>快速链接</h3>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+          <li><a href="installation.html"><i class="fas fa-download"></i> 安装指南</a></li>
+          <li><a href="usage.html"><i class="fas fa-book"></i> 使用方法</a></li>
+          <li><a href="https://github.com/doulongfei/export-win" target="_blank"><i class="fab fa-github"></i> GitHub仓库</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>相关资源</h3>
+        <ul class="footer-links">
+          <li><a href="https://github.com/doulongfei/export-win/issues" target="_blank"><i class="fas fa-bug"></i> 问题反馈</a></li>
+          <li><a href="https://github.com/doulongfei/export-win/blob/main/LICENSE" target="_blank"><i class="fas fa-gavel"></i> MIT许可证</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/powershell/" target="_blank"><i class="fas fa-external-link-alt"></i> PowerShell文档</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="container">
+        <p>Export PowerShell Module &copy; 2022-2025</p>
+        <p>基于<a href="https://opensource.org/licenses/MIT" target="_blank">MIT许可证</a>开源</p>
+      </div>
     </div>
   </footer>
+
+  <script>
+    // 移动端导航菜单切换
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+      const navMenu = document.querySelector('nav ul');
+      
+      if (mobileNavToggle && navMenu) {
+        mobileNavToggle.addEventListener('click', function() {
+          navMenu.classList.toggle('active');
+          const isExpanded = navMenu.classList.contains('active');
+          mobileNavToggle.setAttribute('aria-expanded', isExpanded);
+        });
+      }
+      
+      // 手风琴效果
+      const accordionItems = document.querySelectorAll('.accordion-item');
+      
+      accordionItems.forEach(item => {
+        const header = item.querySelector('.accordion-header');
+        const content = item.querySelector('.accordion-content');
+        const icon = item.querySelector('.accordion-icon');
+        
+        header.addEventListener('click', () => {
+          // 切换当前项的展开/折叠状态
+          content.style.maxHeight = content.style.maxHeight ? null : content.scrollHeight + 'px';
+          icon.classList.toggle('rotate');
+          
+          // 折叠其他项
+          accordionItems.forEach(otherItem => {
+            if (otherItem !== item) {
+              const otherContent = otherItem.querySelector('.accordion-content');
+              const otherIcon = otherItem.querySelector('.accordion-icon');
+              otherContent.style.maxHeight = null;
+              otherIcon.classList.remove('rotate');
+            }
+          });
+        });
+      });
+    });
+  </script>
+
+  <style>
+    /* 使用页面特定样式 */
+    .command-showcase {
+      margin: 2rem 0;
+    }
+    
+    .terminal-window {
+      background-color: #1e1e1e;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin: 0 auto;
+      max-width: 100%;
+    }
+    
+    .terminal-header {
+      background-color: #323232;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .terminal-button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 6px;
+      display: inline-block;
+    }
+    
+    .terminal-button:nth-child(1) {
+      background-color: #ff5f56;
+    }
+    
+    .terminal-button:nth-child(2) {
+      background-color: #ffbd2e;
+    }
+    
+    .terminal-button:nth-child(3) {
+      background-color: #27c93f;
+    }
+    
+    .terminal-title {
+      color: #ddd;
+      margin-left: 1rem;
+      font-size: 0.8rem;
+      font-family: var(--font-sans);
+    }
+    
+    .terminal-content {
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #ddd;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    
+    .command {
+      margin-bottom: 0.5rem;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+    
+    .prompt {
+      color: #0f0;
+      margin-right: 0.5rem;
+    }
+    
+    .output {
+      color: #ddd;
+      margin-bottom: 1rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .env-var {
+      color: #569cd6;
+      font-weight: 500;
+    }
+    
+    .env-value {
+      color: #ce9178;
+    }
+    
+    .comment {
+      color: #6a9955;
+      font-style: italic;
+    }
+    
+    .command-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .command-card {
+      background-color: var(--bg-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-normal);
+    }
+    
+    .command-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .command-header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .command-header i {
+      font-size: 1.5rem;
+    }
+    
+    .command-header h3 {
+      margin: 0;
+      color: white;
+    }
+    
+    .command-content {
+      padding: 1.5rem;
+    }
+    
+    .command-example {
+      margin-bottom: 2rem;
+    }
+    
+    .command-example:last-child {
+      margin-bottom: 0;
+    }
+    
+    .command-example h4 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: var(--secondary-color);
+    }
+    
+    .command-example pre {
+      margin-bottom: 1rem;
+    }
+    
+    .parameter-table-container {
+      overflow-x: auto;
+      margin: 2rem 0;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .parameter-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    
+    .parameter-table th {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 1rem;
+      text-align: left;
+    }
+    
+    .parameter-table td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      background-color: var(--bg-light);
+    }
+    
+    .parameter-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .example-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .example-card {
+      background-color: var(--bg-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-normal);
+    }
+    
+    .example-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .example-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .example-number {
+      background-color: var(--primary-color);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    .example-header h3 {
+      margin: 0;
+      color: var(--secondary-color);
+    }
+    
+    .terminal-mini {
+      background-color: #1e1e1e;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 1.5rem 0;
+    }
+    
+    .terminal-mini pre {
+      margin: 0;
+      padding: 1rem;
+      background-color: transparent;
+      border: none;
+    }
+    
+    .terminal-mini pre::before {
+      display: none;
+    }
+    
+    .example-note {
+      background-color: rgba(37, 99, 235, 0.05);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    
+    .example-note i {
+      color: var(--primary-color);
+      font-size: 1.2rem;
+      margin-top: 0.2rem;
+    }
+    
+    .example-note p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    
+    .aliases-container {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin: 2rem 0;
+    }
+    
+    .alias-card {
+      background-color: var(--bg-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 250px;
+    }
+    
+    .alias-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .alias-icon {
+      background-color: var(--primary-color);
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .alias-content h3 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      color: var(--secondary-color);
+    }
+    
+    .alias-content p {
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+    
+    .alias-content pre {
+      margin-bottom: 0;
+    }
+    
+    .practices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .practice-card {
+      background-color: var(--bg-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .practice-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .practice-icon {
+      background-color: var(--primary-color);
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .practice-card h3 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: var(--secondary-color);
+    }
+    
+    .practice-card p {
+      margin-bottom: 0;
+      color: var(--text-light);
+    }
+    
+    .troubleshooting-accordion {
+      margin: 2rem 0;
+    }
+    
+    .accordion-item {
+      background-color: var(--bg-light);
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+    
+    .accordion-header {
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .accordion-header i:first-child {
+      color: var(--warning-color);
+      font-size: 1.2rem;
+    }
+    
+    .accordion-header h3 {
+      margin: 0;
+      flex-grow: 1;
+      font-size: 1.2rem;
+    }
+    
+    .accordion-icon {
+      color: var(--text-light);
+      transition: transform var(--transition-normal);
+    }
+    
+    .accordion-icon.rotate {
+      transform: rotate(180deg);
+    }
+    
+    .accordion-content {
+      padding: 0 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-normal);
+    }
+    
+    .accordion-content ul {
+      margin-bottom: 1.5rem;
+    }
+    
+    @media (max-width: 768px) {
+      .command-cards, .example-cards {
+        grid-template-columns: 1fr;
+      }
+      
+      .aliases-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+      }
+      
+      .alias-card {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
 </body>
 </html>

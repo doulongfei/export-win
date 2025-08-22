@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Export PowerShell模块安装指南 - 轻松安装Export PowerShell模块，开始便捷管理Windows环境变量">
+  <meta name="keywords" content="PowerShell, 环境变量, Windows, Export, 安装, 模块">
+  <meta name="author" content="doulongfei">
   <title>安装指南 - Export PowerShell模块</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   <header>
@@ -13,12 +18,15 @@
       <div class="logo">Export</div>
       <nav>
         <ul>
-          <li><a href="index.html">首页</a></li>
-          <li><a href="installation.html">安装</a></li>
-          <li><a href="usage.html">使用方法</a></li>
-          <li><a href="https://github.com/doulongfei/export-win" target="_blank">GitHub</a></li>
+          <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+          <li><a href="installation.html"><i class="fas fa-download"></i> 安装</a></li>
+          <li><a href="usage.html"><i class="fas fa-book"></i> 使用方法</a></li>
+          <li><a href="https://github.com/doulongfei/export-win" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
         </ul>
       </nav>
+      <button class="mobile-nav-toggle" aria-label="切换导航菜单">
+        <i class="fas fa-bars"></i>
+      </button>
     </div>
   </header>
 
@@ -30,145 +38,601 @@
   </section>
 
   <main class="container">
-    <section>
-      <h2>安装方法</h2>
-      <p>Export模块提供了两种安装方式：自动安装和手动安装。选择最适合您的方式进行安装。</p>
+    <section class="installation-overview">
+      <h2 class="text-center">安装方法</h2>
+      <p class="text-center mb-8">Export模块提供了两种安装方式：自动安装和手动安装。选择最适合您的方式进行安装。</p>
       
-      <h3>方法一：自动安装（推荐）</h3>
-      <p>自动安装是最简单的方式，只需几个命令即可完成：</p>
-      
-      <ol>
-        <li>打开PowerShell终端</li>
-        <li>执行以下命令：</li>
-      </ol>
-      
-      <pre><code># 从GitHub克隆仓库
+      <div class="installation-methods">
+        <div class="installation-card">
+          <div class="installation-header">
+            <i class="fas fa-magic"></i>
+            <h3>自动安装（推荐）</h3>
+          </div>
+          <p>自动安装是最简单的方式，只需几个命令即可完成。安装脚本会自动处理所有配置。</p>
+          <div class="installation-steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>打开PowerShell终端</h4>
+                <p>以普通用户权限打开PowerShell终端</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>克隆仓库并进入目录</h4>
+                <pre><code># 从GitHub克隆仓库
 git clone https://github.com/doulongfei/export-win.git
-cd export-win
-
-# 运行安装脚本
+cd export-win</code></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>运行安装脚本</h4>
+                <pre><code># 运行安装脚本
 .\Install.ps1</code></pre>
-      
-      <p>安装脚本会自动：</p>
-      <ul>
-        <li>将模块文件复制到适当的PowerShell模块路径</li>
-        <li>在PowerShell配置文件中添加必要的导入命令</li>
-        <li>设置命令别名</li>
-      </ul>
-      
-      <h3>方法二：手动安装</h3>
-      <p>如果您希望更精确地控制安装过程，可以选择手动安装：</p>
-      
-      <ol>
-        <li>从<a href="https://github.com/doulongfei/export-win" target="_blank">GitHub</a>下载或克隆仓库</li>
-        <li>将<code>Export</code>文件夹复制到以下任一PowerShell模块路径：</li>
-      </ol>
-      
-      <pre><code># 用户模块路径（推荐）
+              </div>
+            </div>
+          </div>
+          <div class="installation-features">
+            <h4>安装脚本会自动：</h4>
+            <ul>
+              <li>将模块文件复制到适当的PowerShell模块路径</li>
+              <li>在PowerShell配置文件中添加必要的导入命令</li>
+              <li>设置命令别名</li>
+              <li>验证安装是否成功</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="installation-card">
+          <div class="installation-header">
+            <i class="fas fa-sliders-h"></i>
+            <h3>手动安装</h3>
+          </div>
+          <p>如果您希望更精确地控制安装过程，可以选择手动安装。</p>
+          <div class="installation-steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>下载模块</h4>
+                <p>从<a href="https://github.com/doulongfei/export-win" target="_blank">GitHub</a>下载或克隆仓库</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>复制模块文件</h4>
+                <p>将<code>Export</code>文件夹复制到以下任一PowerShell模块路径：</p>
+                <pre><code># 用户模块路径（推荐）
 $HOME\Documents\PowerShell\Modules\Export
 
 # 或系统模块路径（需要管理员权限）
 $env:ProgramFiles\PowerShell\Modules\Export</code></pre>
-      
-      <li>在PowerShell配置文件中添加以下行（如果需要）：</li>
-      
-      <pre><code># 编辑PowerShell配置文件
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>配置PowerShell配置文件</h4>
+                <pre><code># 编辑PowerShell配置文件
 notepad $PROFILE
 
 # 添加以下行
 Import-Module Export</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section>
+    <section class="verification">
       <h2>验证安装</h2>
       <p>安装完成后，可以通过以下步骤验证模块是否正确安装：</p>
       
-      <ol>
-        <li>打开一个新的PowerShell窗口（确保加载新的配置）</li>
-        <li>执行以下命令：</li>
-      </ol>
-      
-      <pre><code># 检查模块是否已加载
+      <div class="verification-steps">
+        <div class="verification-step">
+          <div class="step-icon">
+            <i class="fas fa-terminal"></i>
+          </div>
+          <div class="step-content">
+            <h3>打开新的PowerShell窗口</h3>
+            <p>确保加载新的配置</p>
+          </div>
+        </div>
+        
+        <div class="verification-step">
+          <div class="step-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="step-content">
+            <h3>检查模块是否已加载</h3>
+            <pre><code># 检查模块是否已加载
 Get-Module -Name Export
 
 # 或直接尝试使用export命令
 export -h</code></pre>
-      
-      <p>如果安装成功，您将看到模块信息或帮助信息输出。</p>
+          </div>
+        </div>
+        
+        <div class="verification-step">
+          <div class="step-icon">
+            <i class="fas fa-thumbs-up"></i>
+          </div>
+          <div class="step-content">
+            <h3>确认安装成功</h3>
+            <p>如果安装成功，您将看到模块信息或帮助信息输出。</p>
+            <div class="terminal-preview">
+              <div class="terminal-header">
+                <span class="terminal-button"></span>
+                <span class="terminal-button"></span>
+                <span class="terminal-button"></span>
+                <span class="terminal-title">PowerShell</span>
+              </div>
+              <div class="terminal-content">
+                <div class="command"><span class="prompt">PS&gt;</span> export -h</div>
+                <div class="output">
+                  <span class="help-title">Export - PowerShell环境变量管理工具</span>
+                  <span class="help-desc">用法: export [变量名] [值] [选项]</span>
+                  <span class="help-options">选项:</span>
+                  <span class="help-option">  -Permanent    永久保存环境变量</span>
+                  <span class="help-option">  -User         永久保存到用户级别</span>
+                  <span class="help-option">  -Machine      永久保存到系统级别</span>
+                  <span class="help-option">  -Append       追加值到现有变量</span>
+                  <span class="help-option">  -Help, -h     显示帮助信息</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section>
+    <section class="uninstallation">
       <h2>卸载方法</h2>
       <p>如果您需要卸载Export模块，同样提供了自动和手动两种方式：</p>
       
-      <h3>方法一：自动卸载</h3>
-      <p>使用提供的卸载脚本快速卸载：</p>
-      
-      <pre><code># 运行卸载脚本
+      <div class="installation-methods">
+        <div class="installation-card">
+          <div class="installation-header">
+            <i class="fas fa-trash-alt"></i>
+            <h3>自动卸载</h3>
+          </div>
+          <p>使用提供的卸载脚本快速卸载：</p>
+          <pre><code># 运行卸载脚本
 .\Uninstall.ps1</code></pre>
-      
-      <p>卸载脚本将：</p>
-      <ul>
-        <li>检测已安装的模块（用户级和系统级）</li>
-        <li>提供卸载选项（仅用户级、仅系统级或全部）</li>
-        <li>删除模块文件</li>
-        <li>从PowerShell配置文件中移除模块导入命令</li>
-        <li>清理相关别名</li>
-      </ul>
-      
-      <h3>方法二：手动卸载</h3>
-      <p>如果您希望手动控制卸载过程：</p>
-      
-      <ol>
-        <li>删除模块文件夹：</li>
-      </ol>
-      
-      <pre><code># 删除用户级模块
+          
+          <div class="installation-features">
+            <h4>卸载脚本将：</h4>
+            <ul>
+              <li>检测已安装的模块（用户级和系统级）</li>
+              <li>提供卸载选项（仅用户级、仅系统级或全部）</li>
+              <li>删除模块文件</li>
+              <li>从PowerShell配置文件中移除模块导入命令</li>
+              <li>清理相关别名</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="installation-card">
+          <div class="installation-header">
+            <i class="fas fa-tools"></i>
+            <h3>手动卸载</h3>
+          </div>
+          <p>如果您希望手动控制卸载过程：</p>
+          
+          <div class="installation-steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>删除模块文件夹</h4>
+                <pre><code># 删除用户级模块
 Remove-Item -Path "$HOME\Documents\PowerShell\Modules\Export" -Recurse -Force
 
 # 删除系统级模块（需要管理员权限）
 Remove-Item -Path "$env:ProgramFiles\PowerShell\Modules\Export" -Recurse -Force</code></pre>
-      
-      <li>从PowerShell配置文件中移除导入命令：</li>
-      
-      <pre><code># 编辑PowerShell配置文件
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>从PowerShell配置文件中移除导入命令</h4>
+                <pre><code># 编辑PowerShell配置文件
 notepad $PROFILE
 
 # 删除包含"Import-Module Export"的行</code></pre>
-      
-      <li>移除当前会话中的模块：</li>
-      
-      <pre><code># 移除模块
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>移除当前会话中的模块</h4>
+                <pre><code># 移除模块
 Remove-Module -Name Export -Force -ErrorAction SilentlyContinue</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section>
+    <section class="system-requirements">
       <h2>系统要求</h2>
-      <p>Export模块的系统要求如下：</p>
-      <ul>
-        <li>Windows操作系统</li>
-        <li>PowerShell 5.1或更高版本</li>
-        <li>基本的PowerShell执行权限</li>
-      </ul>
-      <p>对于系统级安装或修改，需要管理员权限。</p>
+      <div class="requirements-container">
+        <div class="requirement-card">
+          <div class="requirement-icon">
+            <i class="fab fa-windows"></i>
+          </div>
+          <h3>操作系统</h3>
+          <p>Windows 10/11 或 Windows Server 2016+</p>
+        </div>
+        
+        <div class="requirement-card">
+          <div class="requirement-icon">
+            <i class="fas fa-terminal"></i>
+          </div>
+          <h3>PowerShell版本</h3>
+          <p>PowerShell 5.1 或更高版本</p>
+        </div>
+        
+        <div class="requirement-card">
+          <div class="requirement-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>权限</h3>
+          <p>基本的PowerShell执行权限<br>（系统级安装需要管理员权限）</p>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>下一步</h2>
-      <p>安装完成后，您可以：</p>
-      <ul>
-        <li>查看<a href="usage.html">使用指南</a>了解如何使用Export模块</li>
-        <li>访问<a href="https://github.com/doulongfei/export-win" target="_blank">GitHub仓库</a>获取最新更新</li>
-      </ul>
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2>准备好开始使用了吗？</h2>
+        <p>现在您已经安装了Export模块，可以开始使用它来管理您的Windows环境变量。</p>
+        <div class="cta-buttons">
+          <a href="usage.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-book"></i> 查看使用指南
+          </a>
+          <a href="https://github.com/doulongfei/export-win/issues" class="btn btn-outline btn-lg" target="_blank">
+            <i class="fas fa-question-circle"></i> 获取帮助
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <p>Export PowerShell Module &copy; 2022-2025</p>
-      <p>在<a href="https://github.com/doulongfei/export-win" class="github-link" target="_blank">GitHub</a>上查看源码</p>
-      <p>基于<a href="https://opensource.org/licenses/MIT" target="_blank">MIT许可证</a>开源</p>
+      <div class="footer-section">
+        <h3>Export</h3>
+        <p>一个简单易用的PowerShell环境变量管理工具，让您像在Linux/Unix中一样使用export命令来管理Windows环境变量。</p>
+        <div class="social-links">
+          <a href="https://github.com/doulongfei/export-win" class="social-link" target="_blank" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>快速链接</h3>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+          <li><a href="installation.html"><i class="fas fa-download"></i> 安装指南</a></li>
+          <li><a href="usage.html"><i class="fas fa-book"></i> 使用方法</a></li>
+          <li><a href="https://github.com/doulongfei/export-win" target="_blank"><i class="fab fa-github"></i> GitHub仓库</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>相关资源</h3>
+        <ul class="footer-links">
+          <li><a href="https://github.com/doulongfei/export-win/issues" target="_blank"><i class="fas fa-bug"></i> 问题反馈</a></li>
+          <li><a href="https://github.com/doulongfei/export-win/blob/main/LICENSE" target="_blank"><i class="fas fa-gavel"></i> MIT许可证</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/powershell/" target="_blank"><i class="fas fa-external-link-alt"></i> PowerShell文档</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="container">
+        <p>Export PowerShell Module &copy; 2022-2025</p>
+        <p>基于<a href="https://opensource.org/licenses/MIT" target="_blank">MIT许可证</a>开源</p>
+      </div>
     </div>
   </footer>
+
+  <script>
+    // 移动端导航菜单切换
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+      const navMenu = document.querySelector('nav ul');
+      
+      if (mobileNavToggle && navMenu) {
+        mobileNavToggle.addEventListener('click', function() {
+          navMenu.classList.toggle('active');
+          const isExpanded = navMenu.classList.contains('active');
+          mobileNavToggle.setAttribute('aria-expanded', isExpanded);
+        });
+      }
+    });
+  </script>
+
+  <style>
+    /* 安装页面特定样式 */
+    .installation-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .installation-card {
+      background-color: var(--bg-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-normal);
+    }
+    
+    .installation-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-5px);
+    }
+    
+    .installation-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .installation-header i {
+      font-size: 2rem;
+      color: var(--primary-color);
+      background-color: rgba(37, 99, 235, 0.1);
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-full);
+    }
+    
+    .installation-header h3 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    
+    .installation-steps {
+      margin: 2rem 0;
+    }
+    
+    .step {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .step-number {
+      background-color: var(--primary-color);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    
+    .step-content {
+      flex-grow: 1;
+    }
+    
+    .step-content h4 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      color: var(--secondary-color);
+    }
+    
+    .installation-features {
+      background-color: rgba(37, 99, 235, 0.05);
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--primary-color);
+    }
+    
+    .installation-features h4 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+    
+    .installation-features ul {
+      margin-bottom: 0;
+    }
+    
+    .verification-steps {
+      margin: 2rem 0;
+    }
+    
+    .verification-step {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .verification-step:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .step-icon {
+      background-color: var(--primary-color);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    
+    .terminal-preview {
+      background-color: #1e1e1e;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin: 1.5rem 0;
+      max-width: 100%;
+    }
+    
+    .terminal-header {
+      background-color: #323232;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .terminal-button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 6px;
+      display: inline-block;
+    }
+    
+    .terminal-button:nth-child(1) {
+      background-color: #ff5f56;
+    }
+    
+    .terminal-button:nth-child(2) {
+      background-color: #ffbd2e;
+    }
+    
+    .terminal-button:nth-child(3) {
+      background-color: #27c93f;
+    }
+    
+    .terminal-title {
+      color: #ddd;
+      margin-left: 1rem;
+      font-size: 0.8rem;
+      font-family: var(--font-sans);
+    }
+    
+    .terminal-content {
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #ddd;
+    }
+    
+    .command {
+      margin-bottom: 0.5rem;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+    
+    .prompt {
+      color: #0f0;
+      margin-right: 0.5rem;
+    }
+    
+    .output {
+      color: #ddd;
+      margin-bottom: 1rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .help-title {
+      color: #569cd6;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    
+    .help-desc {
+      color: #ddd;
+      margin-bottom: 0.5rem;
+    }
+    
+    .help-options {
+      color: #ddd;
+      margin-top: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .help-option {
+      color: #ce9178;
+      padding-left: 1rem;
+    }
+    
+    .requirements-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .requirement-card {
+      background-color: var(--bg-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-normal);
+    }
+    
+    .requirement-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .requirement-icon {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+    
+    .requirement-card h3 {
+      margin-bottom: 0.5rem;
+    }
+    
+    .requirement-card p {
+      margin-bottom: 0;
+    }
+    
+    @media (max-width: 768px) {
+      .installation-methods {
+        grid-template-columns: 1fr;
+      }
+      
+      .verification-step {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .step-icon {
+        margin-bottom: 0.5rem;
+      }
+    }
+  </style>
 </body>
 </html>

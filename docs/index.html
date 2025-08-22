@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Export - 一个简单易用的PowerShell环境变量管理工具，让您像在Linux/Unix中一样使用export命令来管理Windows环境变量。">
+  <meta name="keywords" content="PowerShell, 环境变量, Windows, Export, 命令行工具">
+  <meta name="author" content="doulongfei">
   <title>Export - PowerShell环境变量管理工具</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   <header>
@@ -13,27 +18,38 @@
       <div class="logo">Export</div>
       <nav>
         <ul>
-          <li><a href="index.html">首页</a></li>
-          <li><a href="installation.html">安装</a></li>
-          <li><a href="usage.html">使用方法</a></li>
-          <li><a href="https://github.com/doulongfei/export-win" target="_blank">GitHub</a></li>
+          <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+          <li><a href="installation.html"><i class="fas fa-download"></i> 安装</a></li>
+          <li><a href="usage.html"><i class="fas fa-book"></i> 使用方法</a></li>
+          <li><a href="https://github.com/doulongfei/export-win" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
         </ul>
       </nav>
+      <button class="mobile-nav-toggle" aria-label="切换导航菜单">
+        <i class="fas fa-bars"></i>
+      </button>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <h1>Export - PowerShell环境变量管理工具</h1>
+      <h1>Export <span class="text-gradient">PowerShell环境变量管理工具</span></h1>
       <p>一个简单易用的PowerShell环境变量管理工具，让您像在Linux/Unix中一样使用<code>export</code>命令来管理Windows环境变量。</p>
-      <a href="installation.html" class="btn">开始使用</a>
-      <a href="https://github.com/doulongfei/export-win" class="btn" target="_blank">查看源码</a>
+      <div class="hero-buttons">
+        <a href="installation.html" class="btn btn-primary">
+          <i class="fas fa-rocket"></i> 开始使用
+        </a>
+        <a href="https://github.com/doulongfei/export-win" class="btn btn-secondary" target="_blank">
+          <i class="fab fa-github"></i> 查看源码
+        </a>
+      </div>
     </div>
   </section>
 
   <main class="container">
     <section>
-      <h2>功能特点</h2>
+      <h2 class="text-center">功能特点</h2>
+      <p class="text-center mb-8">Export模块提供了多种强大功能，帮助您高效管理Windows环境变量</p>
+      
       <div class="feature-grid">
         <div class="feature-card">
           <h3>查看环境变量</h3>
@@ -58,6 +74,7 @@
         <div class="feature-card">
           <h3>友好输出</h3>
           <p>彩色输出和清晰的错误处理，提升使用体验。</p>
+          <code># 清晰直观的彩色输出</code>
         </div>
         <div class="feature-card">
           <h3>灵活语法</h3>
@@ -71,44 +88,345 @@
       <h2>快速上手</h2>
       <p>使用Export模块非常简单，只需几个基本命令即可掌握：</p>
       
-      <h3>显示所有环境变量</h3>
-      <pre><code>export</code></pre>
+      <div class="code-examples">
+        <div class="code-example">
+          <h3>显示所有环境变量</h3>
+          <pre><code>export</code></pre>
+        </div>
+        
+        <div class="code-example">
+          <h3>显示特定变量的值</h3>
+          <pre><code>export PATH</code></pre>
+        </div>
+        
+        <div class="code-example">
+          <h3>设置临时环境变量</h3>
+          <pre><code>export MY_VAR=hello</code></pre>
+        </div>
+        
+        <div class="code-example">
+          <h3>永久设置环境变量（用户级别）</h3>
+          <pre><code>export MY_VAR=hello -Permanent -User</code></pre>
+        </div>
+        
+        <div class="code-example">
+          <h3>追加值到现有变量</h3>
+          <pre><code>export PATH="C:\MyTools" -Append -Permanent -User</code></pre>
+        </div>
+      </div>
       
-      <h3>显示特定变量的值</h3>
-      <pre><code>export PATH</code></pre>
-      
-      <h3>设置临时环境变量</h3>
-      <pre><code>export MY_VAR=hello</code></pre>
-      
-      <h3>永久设置环境变量（用户级别）</h3>
-      <pre><code>export MY_VAR=hello -Permanent -User</code></pre>
-      
-      <h3>追加值到现有变量</h3>
-      <pre><code>export PATH="C:\MyTools" -Append -Permanent -User</code></pre>
-      
-      <p>查看<a href="usage.html">完整使用指南</a>了解更多详情。</p>
+      <div class="text-center mt-8">
+        <a href="usage.html" class="btn btn-outline">
+          <i class="fas fa-book"></i> 查看完整使用指南
+        </a>
+      </div>
     </section>
 
-    <section>
+    <section class="why-export">
       <h2>为什么选择Export？</h2>
-      <p>如果您经常在Linux和Windows之间切换工作，可能会发现Windows PowerShell缺少类似于Linux中<code>export</code>命令的简便方式来管理环境变量。本模块填补了这一空白，让您在PowerShell中也能使用熟悉的<code>export</code>命令语法。</p>
-      
-      <p>Export模块的优势：</p>
-      <ul>
-        <li>简化环境变量管理，提高工作效率</li>
-        <li>统一跨平台体验，减少上下文切换成本</li>
-        <li>支持临时和永久变量设置，满足不同场景需求</li>
-        <li>开源免费，可根据需要自定义扩展</li>
-      </ul>
+      <div class="why-content">
+        <div class="why-text">
+          <p>如果您经常在Linux和Windows之间切换工作，可能会发现Windows PowerShell缺少类似于Linux中<code>export</code>命令的简便方式来管理环境变量。本模块填补了这一空白，让您在PowerShell中也能使用熟悉的<code>export</code>命令语法。</p>
+          
+          <h3>Export模块的优势：</h3>
+          <ul>
+            <li>简化环境变量管理，提高工作效率</li>
+            <li>统一跨平台体验，减少上下文切换成本</li>
+            <li>支持临时和永久变量设置，满足不同场景需求</li>
+            <li>开源免费，可根据需要自定义扩展</li>
+            <li>安装简便，使用直观，学习成本低</li>
+            <li>完善的文档和示例，快速上手</li>
+          </ul>
+        </div>
+        <div class="why-image">
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <span class="terminal-button"></span>
+              <span class="terminal-button"></span>
+              <span class="terminal-button"></span>
+              <span class="terminal-title">PowerShell</span>
+            </div>
+            <div class="terminal-content">
+              <div class="command"><span class="prompt">PS&gt;</span> export PATH</div>
+              <div class="output">
+                <span class="env-var">PATH</span> = <span class="env-value">C:\Windows\system32;C:\Windows;C:\Program Files\PowerShell\7;C:\Program Files\Git\cmd;C:\Users\user\AppData\Local\Microsoft\WindowsApps;</span>
+              </div>
+              <div class="command"><span class="prompt">PS&gt;</span> export DEBUG=true</div>
+              <div class="output">
+                已设置临时环境变量 <span class="env-var">DEBUG</span> = <span class="env-value">true</span>
+              </div>
+              <div class="command"><span class="prompt">PS&gt;</span> export PATH="C:\MyTools" -Append -Permanent -User</div>
+              <div class="output">
+                已将 <span class="env-value">C:\MyTools</span> 追加到用户级环境变量 <span class="env-var">PATH</span>
+              </div>
+              <div class="command"><span class="prompt">PS&gt;</span> _</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2>准备好开始使用了吗？</h2>
+        <p>只需几个简单步骤，即可安装并开始使用Export模块管理您的Windows环境变量。</p>
+        <div class="cta-buttons">
+          <a href="installation.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-download"></i> 立即安装
+          </a>
+          <a href="usage.html" class="btn btn-outline btn-lg">
+            <i class="fas fa-book"></i> 了解更多
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <p>Export PowerShell Module &copy; 2022-2025</p>
-      <p>在<a href="https://github.com/doulongfei/export-win" class="github-link" target="_blank">GitHub</a>上查看源码</p>
-      <p>基于<a href="https://opensource.org/licenses/MIT" target="_blank">MIT许可证</a>开源</p>
+      <div class="footer-section">
+        <h3>Export</h3>
+        <p>一个简单易用的PowerShell环境变量管理工具，让您像在Linux/Unix中一样使用export命令来管理Windows环境变量。</p>
+        <div class="social-links">
+          <a href="https://github.com/doulongfei/export-win" class="social-link" target="_blank" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>快速链接</h3>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+          <li><a href="installation.html"><i class="fas fa-download"></i> 安装指南</a></li>
+          <li><a href="usage.html"><i class="fas fa-book"></i> 使用方法</a></li>
+          <li><a href="https://github.com/doulongfei/export-win" target="_blank"><i class="fab fa-github"></i> GitHub仓库</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>相关资源</h3>
+        <ul class="footer-links">
+          <li><a href="https://github.com/doulongfei/export-win/issues" target="_blank"><i class="fas fa-bug"></i> 问题反馈</a></li>
+          <li><a href="https://github.com/doulongfei/export-win/blob/main/LICENSE" target="_blank"><i class="fas fa-gavel"></i> MIT许可证</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/powershell/" target="_blank"><i class="fas fa-external-link-alt"></i> PowerShell文档</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="container">
+        <p>Export PowerShell Module &copy; 2022-2025</p>
+        <p>基于<a href="https://opensource.org/licenses/MIT" target="_blank">MIT许可证</a>开源</p>
+      </div>
     </div>
   </footer>
+
+  <script>
+    // 移动端导航菜单切换
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+      const navMenu = document.querySelector('nav ul');
+      
+      if (mobileNavToggle && navMenu) {
+        mobileNavToggle.addEventListener('click', function() {
+          navMenu.classList.toggle('active');
+          const isExpanded = navMenu.classList.contains('active');
+          mobileNavToggle.setAttribute('aria-expanded', isExpanded);
+        });
+      }
+      
+      // 添加平滑滚动效果
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+
+  <style>
+    /* 终端窗口样式 */
+    .why-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .terminal-window {
+      background-color: #1e1e1e;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin: 2rem 0;
+      max-width: 100%;
+    }
+    
+    .terminal-header {
+      background-color: #323232;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .terminal-button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 6px;
+      display: inline-block;
+    }
+    
+    .terminal-button:nth-child(1) {
+      background-color: #ff5f56;
+    }
+    
+    .terminal-button:nth-child(2) {
+      background-color: #ffbd2e;
+    }
+    
+    .terminal-button:nth-child(3) {
+      background-color: #27c93f;
+    }
+    
+    .terminal-title {
+      color: #ddd;
+      margin-left: 1rem;
+      font-size: 0.8rem;
+      font-family: var(--font-sans);
+    }
+    
+    .terminal-content {
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #ddd;
+    }
+    
+    .command {
+      margin-bottom: 0.5rem;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+    
+    .prompt {
+      color: #0f0;
+      margin-right: 0.5rem;
+    }
+    
+    .output {
+      color: #ddd;
+      margin-bottom: 1rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    
+    .env-var {
+      color: #569cd6;
+      font-weight: 500;
+    }
+    
+    .env-value {
+      color: #ce9178;
+    }
+    
+    .code-examples {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .code-example {
+      background-color: var(--bg-light);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+    
+    .code-example h3 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    
+    .code-example pre {
+      margin: 0;
+    }
+    
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+      border-radius: var(--radius-lg);
+      padding: 3rem 2rem;
+      text-align: center;
+      margin: 4rem 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.1;
+    }
+    
+    .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .cta-section h2 {
+      color: white;
+      margin-bottom: 1rem;
+    }
+    
+    .cta-section p {
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    @media (max-width: 768px) {
+      .why-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .code-examples {
+        grid-template-columns: 1fr;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .cta-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
 </body>
 </html>
