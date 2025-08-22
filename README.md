@@ -19,7 +19,7 @@
 
 ```powershell
 # 从GitHub克隆仓库
-git clone https://github.com/yourusername/export.git
+git clone https://github.com/doulongfei/export-win.git
 cd export
 
 # 运行安装脚本
