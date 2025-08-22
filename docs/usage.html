@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>使用方法 - Export PowerShell模块</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Export</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="installation.html">安装</a></li>
+          <li><a href="usage.html">使用方法</a></li>
+          <li><a href="https://github.com/doulongfei/export-win" target="_blank">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>使用方法</h1>
+      <p>详细了解如何使用Export模块管理Windows环境变量</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section>
+      <h2>基本用法</h2>
+      <p>Export模块提供了简单直观的命令语法，让您能够轻松管理Windows环境变量。以下是基本用法示例：</p>
+      
+      <h3>显示所有环境变量</h3>
+      <p>不带任何参数运行export命令将显示所有当前环境变量：</p>
+      <pre><code>export</code></pre>
+      
+      <h3>显示特定变量的值</h3>
+      <p>指定变量名称可以查看特定环境变量的值：</p>
+      <pre><code>export PATH</code></pre>
+      
+      <h3>设置临时环境变量</h3>
+      <p>默认情况下，export命令设置的变量仅在当前PowerShell会话中有效：</p>
+      <pre><code># 使用等号语法
+export MY_VAR=hello
+
+# 或使用空格分隔语法
+export MY_VAR hello</code></pre>
+      
+      <h3>永久设置环境变量（用户级别）</h3>
+      <p>使用<code>-Permanent</code>和<code>-User</code>参数可以永久设置用户级环境变量：</p>
+      <pre><code>export MY_VAR=hello -Permanent -User</code></pre>
+      
+      <h3>永久设置环境变量（系统级别）</h3>
+      <p>使用<code>-Permanent</code>和<code>-Machine</code>参数可以永久设置系统级环境变量（需要管理员权限）：</p>
+      <pre><code>export MY_VAR=hello -Permanent -Machine</code></pre>
+      
+      <h3>追加值到现有变量</h3>
+      <p>使用<code>-Append</code>参数可以将新值追加到现有环境变量（特别适用于PATH变量）：</p>
+      <pre><code>export PATH="C:\MyTools" -Append -Permanent -User</code></pre>
+      
+      <h3>显示帮助信息</h3>
+      <p>使用<code>-Help</code>或<code>-h</code>参数可以显示帮助信息：</p>
+      <pre><code>export -h</code></pre>
+    </section>
+
+    <section>
+      <h2>参数详解</h2>
+      <p>Export模块支持以下参数：</p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>参数</th>
+            <th>描述</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>-Permanent</code></td>
+            <td>永久保存环境变量（默认只在当前会话有效）</td>
+          </tr>
+          <tr>
+            <td><code>-User</code></td>
+            <td>永久保存到用户级别（配合 <code>-Permanent</code> 使用）</td>
+          </tr>
+          <tr>
+            <td><code>-Machine</code></td>
+            <td>永久保存到系统级别（需要管理员权限，配合 <code>-Permanent</code> 使用）</td>
+          </tr>
+          <tr>
+            <td><code>-Append</code></td>
+            <td>追加值到现有变量（主要用于 PATH）</td>
+          </tr>
+          <tr>
+            <td><code>-Help</code>, <code>-h</code></td>
+            <td>显示帮助信息</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>使用示例</h2>
+      
+      <h3>示例1：设置开发环境变量</h3>
+      <p>为开发项目设置临时环境变量：</p>
+      <pre><code># 设置项目相关环境变量
+export PROJECT_ROOT="C:\Projects\MyApp"
+export DEBUG_MODE=true
+export LOG_LEVEL=verbose
+
+# 验证设置
+export PROJECT_ROOT
+export DEBUG_MODE
+export LOG_LEVEL</code></pre>
+      
+      <h3>示例2：永久添加应用程序到PATH</h3>
+      <p>将应用程序目录永久添加到用户PATH变量：</p>
+      <pre><code># 添加应用程序目录到PATH
+export PATH="C:\Program Files\MyApp\bin" -Append -Permanent -User
+
+# 验证PATH更新
+export PATH</code></pre>
+      
+      <h3>示例3：设置系统级Java环境变量</h3>
+      <p>设置系统级Java环境变量（需要管理员权限）：</p>
+      <pre><code># 设置JAVA_HOME
+export JAVA_HOME="C:\Program Files\Java\jdk-17" -Permanent -Machine
+
+# 添加Java bin目录到PATH
+export PATH="%JAVA_HOME%\bin" -Append -Permanent -Machine
+
+# 验证设置
+export JAVA_HOME</code></pre>
+    </section>
+
+    <section>
+      <h2>命令别名</h2>
+      <p>Export模块提供了两个命令别名，方便您根据习惯选择：</p>
+      <ul>
+        <li><code>export</code> - 主命令</li>
+        <li><code>exp</code> - 简写别名</li>
+      </ul>
+      <p>两个别名功能完全相同，您可以根据个人偏好选择使用：</p>
+      <pre><code># 使用主命令
+export PATH
+
+# 使用简写别名
+exp PATH</code></pre>
+    </section>
+
+    <section>
+      <h2>注意事项</h2>
+      <ul>
+        <li>不带 <code>-Permanent</code> 参数时，变量只在当前 PowerShell 会话中有效，关闭窗口后将失效</li>
+        <li>使用 <code>-Machine</code> 参数设置系统级环境变量需要管理员权限</li>
+        <li>使用 <code>-Append</code> 时建议同时使用 <code>-Permanent</code> 以永久保存变更</li>
+        <li>某些环境变量（如PATH）更改后，可能需要重启应用程序才能生效</li>
+        <li>系统级环境变量更改可能需要重启计算机才能在所有应用程序中生效</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>最佳实践</h2>
+      <ul>
+        <li>对于个人开发环境配置，优先使用用户级环境变量（<code>-User</code>）而非系统级</li>
+        <li>对于临时测试或调试，使用会话级（不带<code>-Permanent</code>）环境变量</li>
+        <li>添加目录到PATH时，确保路径正确且目录存在</li>
+        <li>使用有意义的变量名，遵循常见命名约定（如全大写，下划线分隔）</li>
+        <li>定期检查和清理不再需要的环境变量，避免环境变量膨胀</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>故障排除</h2>
+      
+      <h3>问题：设置的环境变量不生效</h3>
+      <p>可能的解决方案：</p>
+      <ul>
+        <li>确认是否使用了<code>-Permanent</code>参数（不使用则仅在当前会话有效）</li>
+        <li>检查是否有足够权限（系统级变量需要管理员权限）</li>
+        <li>尝试重启PowerShell会话或应用程序</li>
+        <li>对于系统级变量，可能需要重启计算机</li>
+      </ul>
+      
+      <h3>问题：PATH变量追加不正确</h3>
+      <p>可能的解决方案：</p>
+      <ul>
+        <li>确保使用了<code>-Append</code>参数</li>
+        <li>检查路径格式是否正确（避免尾随反斜杠等问题）</li>
+        <li>验证PATH变量当前值，确认是否已包含要添加的路径</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Export PowerShell Module &copy; 2022-2025</p>
+      <p>在<a href="https://github.com/doulongfei/export-win" class="github-link" target="_blank">GitHub</a>上查看源码</p>
+      <p>基于<a href="https://opensource.org/licenses/MIT" target="_blank">MIT许可证</a>开源</p>
+    </div>
+  </footer>
+</body>
+</html>

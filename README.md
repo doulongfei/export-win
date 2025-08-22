@@ -45,6 +45,46 @@ $env:ProgramFiles\PowerShell\Modules\Export
 Import-Module Export
 ```
 
+## 卸载方法
+
+### 自动卸载
+
+运行以下命令自动卸载：
+
+```powershell
+# 运行卸载脚本
+.\Uninstall.ps1
+```
+
+卸载脚本将：
+- 检测已安装的模块（用户级和系统级）
+- 提供卸载选项（仅用户级、仅系统级或全部）
+- 删除模块文件
+- 从PowerShell配置文件中移除模块导入命令
+- 清理相关别名
+
+### 手动卸载
+
+1. 删除模块文件夹：
+
+```powershell
+# 删除用户级模块
+Remove-Item -Path "$HOME\Documents\PowerShell\Modules\Export" -Recurse -Force
+
+# 删除系统级模块（需要管理员权限）
+Remove-Item -Path "$env:ProgramFiles\PowerShell\Modules\Export" -Recurse -Force
+```
+
+2. 从PowerShell配置文件中移除导入命令：
+   编辑`$PROFILE`文件，删除包含`Import-Module Export`的行。
+
+3. 移除当前会话中的模块：
+
+```powershell
+# 移除模块
+Remove-Module -Name Export -Force -ErrorAction SilentlyContinue
+```
+
 ## 使用方法
 
 ### 基本用法

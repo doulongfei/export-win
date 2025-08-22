@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export - PowerShell环境变量管理工具</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Export</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="installation.html">安装</a></li>
+          <li><a href="usage.html">使用方法</a></li>
+          <li><a href="https://github.com/doulongfei/export-win" target="_blank">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Export - PowerShell环境变量管理工具</h1>
+      <p>一个简单易用的PowerShell环境变量管理工具，让您像在Linux/Unix中一样使用<code>export</code>命令来管理Windows环境变量。</p>
+      <a href="installation.html" class="btn">开始使用</a>
+      <a href="https://github.com/doulongfei/export-win" class="btn" target="_blank">查看源码</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <section>
+      <h2>功能特点</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>查看环境变量</h3>
+          <p>轻松查看所有环境变量或特定环境变量的值，使用简单的命令语法。</p>
+          <code>export PATH</code>
+        </div>
+        <div class="feature-card">
+          <h3>设置临时变量</h3>
+          <p>为当前会话设置临时环境变量，不影响系统永久设置。</p>
+          <code>export MY_VAR=hello</code>
+        </div>
+        <div class="feature-card">
+          <h3>设置永久变量</h3>
+          <p>设置用户级或系统级的永久环境变量，重启后依然有效。</p>
+          <code>export MY_VAR=hello -Permanent -User</code>
+        </div>
+        <div class="feature-card">
+          <h3>追加变量值</h3>
+          <p>向现有环境变量追加新值，特别适用于PATH变量。</p>
+          <code>export PATH="C:\MyTools" -Append</code>
+        </div>
+        <div class="feature-card">
+          <h3>友好输出</h3>
+          <p>彩色输出和清晰的错误处理，提升使用体验。</p>
+        </div>
+        <div class="feature-card">
+          <h3>灵活语法</h3>
+          <p>支持多种设置语法（等号或空格分隔），适应不同使用习惯。</p>
+          <code>export MY_VAR hello</code>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>快速上手</h2>
+      <p>使用Export模块非常简单，只需几个基本命令即可掌握：</p>
+      
+      <h3>显示所有环境变量</h3>
+      <pre><code>export</code></pre>
+      
+      <h3>显示特定变量的值</h3>
+      <pre><code>export PATH</code></pre>
+      
+      <h3>设置临时环境变量</h3>
+      <pre><code>export MY_VAR=hello</code></pre>
+      
+      <h3>永久设置环境变量（用户级别）</h3>
+      <pre><code>export MY_VAR=hello -Permanent -User</code></pre>
+      
+      <h3>追加值到现有变量</h3>
+      <pre><code>export PATH="C:\MyTools" -Append -Permanent -User</code></pre>
+      
+      <p>查看<a href="usage.html">完整使用指南</a>了解更多详情。</p>
+    </section>
+
+    <section>
+      <h2>为什么选择Export？</h2>
+      <p>如果您经常在Linux和Windows之间切换工作，可能会发现Windows PowerShell缺少类似于Linux中<code>export</code>命令的简便方式来管理环境变量。本模块填补了这一空白，让您在PowerShell中也能使用熟悉的<code>export</code>命令语法。</p>
+      
+      <p>Export模块的优势：</p>
+      <ul>
+        <li>简化环境变量管理，提高工作效率</li>
+        <li>统一跨平台体验，减少上下文切换成本</li>
+        <li>支持临时和永久变量设置，满足不同场景需求</li>
+        <li>开源免费，可根据需要自定义扩展</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Export PowerShell Module &copy; 2022-2025</p>
+      <p>在<a href="https://github.com/doulongfei/export-win" class="github-link" target="_blank">GitHub</a>上查看源码</p>
+      <p>基于<a href="https://opensource.org/licenses/MIT" target="_blank">MIT许可证</a>开源</p>
+    </div>
+  </footer>
+</body>
+</html>

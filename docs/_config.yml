@@ -1,0 +1,12 @@
+theme: jekyll-theme-cayman
+title: Export - PowerShell环境变量管理工具
+description: 一个简单易用的PowerShell环境变量管理工具，让您像在Linux/Unix中一样使用export命令来管理Windows环境变量。
+show_downloads: true
+github:
+  repository_url: https://github.com/doulongfei/export-win
+  zip_url: https://github.com/doulongfei/export-win/archive/refs/heads/main.zip
+  tar_url: https://github.com/doulongfei/export-win/archive/refs/heads/main.tar.gz
+  owner_name: doulongfei
+  repository_name: export-win
+lang: zh-CN
+encoding: UTF-8

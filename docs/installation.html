@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>安装指南 - Export PowerShell模块</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Export</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="installation.html">安装</a></li>
+          <li><a href="usage.html">使用方法</a></li>
+          <li><a href="https://github.com/doulongfei/export-win" target="_blank">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>安装指南</h1>
+      <p>轻松安装Export PowerShell模块，开始便捷管理Windows环境变量</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section>
+      <h2>安装方法</h2>
+      <p>Export模块提供了两种安装方式：自动安装和手动安装。选择最适合您的方式进行安装。</p>
+      
+      <h3>方法一：自动安装（推荐）</h3>
+      <p>自动安装是最简单的方式，只需几个命令即可完成：</p>
+      
+      <ol>
+        <li>打开PowerShell终端</li>
+        <li>执行以下命令：</li>
+      </ol>
+      
+      <pre><code># 从GitHub克隆仓库
+git clone https://github.com/doulongfei/export-win.git
+cd export-win
+
+# 运行安装脚本
+.\Install.ps1</code></pre>
+      
+      <p>安装脚本会自动：</p>
+      <ul>
+        <li>将模块文件复制到适当的PowerShell模块路径</li>
+        <li>在PowerShell配置文件中添加必要的导入命令</li>
+        <li>设置命令别名</li>
+      </ul>
+      
+      <h3>方法二：手动安装</h3>
+      <p>如果您希望更精确地控制安装过程，可以选择手动安装：</p>
+      
+      <ol>
+        <li>从<a href="https://github.com/doulongfei/export-win" target="_blank">GitHub</a>下载或克隆仓库</li>
+        <li>将<code>Export</code>文件夹复制到以下任一PowerShell模块路径：</li>
+      </ol>
+      
+      <pre><code># 用户模块路径（推荐）
+$HOME\Documents\PowerShell\Modules\Export
+
+# 或系统模块路径（需要管理员权限）
+$env:ProgramFiles\PowerShell\Modules\Export</code></pre>
+      
+      <li>在PowerShell配置文件中添加以下行（如果需要）：</li>
+      
+      <pre><code># 编辑PowerShell配置文件
+notepad $PROFILE
+
+# 添加以下行
+Import-Module Export</code></pre>
+    </section>
+
+    <section>
+      <h2>验证安装</h2>
+      <p>安装完成后，可以通过以下步骤验证模块是否正确安装：</p>
+      
+      <ol>
+        <li>打开一个新的PowerShell窗口（确保加载新的配置）</li>
+        <li>执行以下命令：</li>
+      </ol>
+      
+      <pre><code># 检查模块是否已加载
+Get-Module -Name Export
+
+# 或直接尝试使用export命令
+export -h</code></pre>
+      
+      <p>如果安装成功，您将看到模块信息或帮助信息输出。</p>
+    </section>
+
+    <section>
+      <h2>卸载方法</h2>
+      <p>如果您需要卸载Export模块，同样提供了自动和手动两种方式：</p>
+      
+      <h3>方法一：自动卸载</h3>
+      <p>使用提供的卸载脚本快速卸载：</p>
+      
+      <pre><code># 运行卸载脚本
+.\Uninstall.ps1</code></pre>
+      
+      <p>卸载脚本将：</p>
+      <ul>
+        <li>检测已安装的模块（用户级和系统级）</li>
+        <li>提供卸载选项（仅用户级、仅系统级或全部）</li>
+        <li>删除模块文件</li>
+        <li>从PowerShell配置文件中移除模块导入命令</li>
+        <li>清理相关别名</li>
+      </ul>
+      
+      <h3>方法二：手动卸载</h3>
+      <p>如果您希望手动控制卸载过程：</p>
+      
+      <ol>
+        <li>删除模块文件夹：</li>
+      </ol>
+      
+      <pre><code># 删除用户级模块
+Remove-Item -Path "$HOME\Documents\PowerShell\Modules\Export" -Recurse -Force
+
+# 删除系统级模块（需要管理员权限）
+Remove-Item -Path "$env:ProgramFiles\PowerShell\Modules\Export" -Recurse -Force</code></pre>
+      
+      <li>从PowerShell配置文件中移除导入命令：</li>
+      
+      <pre><code># 编辑PowerShell配置文件
+notepad $PROFILE
+
+# 删除包含"Import-Module Export"的行</code></pre>
+      
+      <li>移除当前会话中的模块：</li>
+      
+      <pre><code># 移除模块
+Remove-Module -Name Export -Force -ErrorAction SilentlyContinue</code></pre>
+    </section>
+
+    <section>
+      <h2>系统要求</h2>
+      <p>Export模块的系统要求如下：</p>
+      <ul>
+        <li>Windows操作系统</li>
+        <li>PowerShell 5.1或更高版本</li>
+        <li>基本的PowerShell执行权限</li>
+      </ul>
+      <p>对于系统级安装或修改，需要管理员权限。</p>
+    </section>
+
+    <section>
+      <h2>下一步</h2>
+      <p>安装完成后，您可以：</p>
+      <ul>
+        <li>查看<a href="usage.html">使用指南</a>了解如何使用Export模块</li>
+        <li>访问<a href="https://github.com/doulongfei/export-win" target="_blank">GitHub仓库</a>获取最新更新</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Export PowerShell Module &copy; 2022-2025</p>
+      <p>在<a href="https://github.com/doulongfei/export-win" class="github-link" target="_blank">GitHub</a>上查看源码</p>
+      <p>基于<a href="https://opensource.org/licenses/MIT" target="_blank">MIT许可证</a>开源</p>
+    </div>
+  </footer>
+</body>
+</html>
